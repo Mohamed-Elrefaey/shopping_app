@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:shopping_app/feature/view/home_screen.dart';
+import 'package:shopping_app/feature/presentation/view/home_screen.dart';
 
 import 'core/route/app_routes.dart';
 import 'core/theme/app_theme.dart';

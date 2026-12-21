@@ -10,7 +10,7 @@ class ModelProduct {
     if (json['list'] != null) {
       list = [];
       json['list'].forEach((v) {
-        list?.add(Articles.fromJson(v));
+        list!.add(Articles.fromJson(v));
       });
     }
     total = json['total'];

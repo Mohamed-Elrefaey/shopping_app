@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shopping_app/core/routes/app_routes.dart';
+import 'package:shopping_app/core/theme/app_theme.dart';
 import 'package:shopping_app/feature/presentation/view/home_screen.dart';
-
-import 'core/route/app_routes.dart';
-import 'core/theme/app_theme.dart';
 
 void main() {
   runApp(const ShoppingApp());

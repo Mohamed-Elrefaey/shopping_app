@@ -11,4 +11,5 @@ abstract class AppColors {
   static const Color black = Color(0xFF212121);
   static const Color blackDark = Color(0xFF000000);
   static const Color charcoal = Color(0xFF1A1A2E);
+  static const Color lightGray = Color(0xFFBDBDBD);
 }

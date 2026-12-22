@@ -21,7 +21,7 @@ class ShoppingApp extends StatelessWidget {
       title: 'Shopping App',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      initialRoute: AppRoutes.home,
+      initialRoute: AppRoutes.onBoarding,
       routes: {
         AppRoutes.onBoarding: (context) => const OnboardingScreen(),
         AppRoutes.home: (context) => BlocProvider(

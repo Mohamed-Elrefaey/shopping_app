@@ -22,7 +22,7 @@ class ShoppingApp extends StatelessWidget {
       title: 'Shopping App',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      initialRoute: AppRoutes.home,
+      initialRoute: AppRoutes.onBoarding,
       routes: {
         AppRoutes.hello: (context) => const HelloScreen(),
         AppRoutes.onBoarding: (context) => const OnboardingScreen(),

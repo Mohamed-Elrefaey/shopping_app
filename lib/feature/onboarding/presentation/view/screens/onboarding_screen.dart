@@ -94,7 +94,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       'Express your self through\n'
                       'the art of the fashionism',
                   image: buildImage(
-                    'assets/image/bPhoto.png',
+                    'assets/image/gPhoto.png',
                     constraints.maxHeight * 0.43,
                   ),
                   decoration: pageDecoration(),

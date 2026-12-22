@@ -16,12 +16,14 @@ class HomeDataSourceImp implements HomeDataSourceInterface {
   final AppSecureStorage _secureStorage;
   final Dio _dio = Dio(BaseOptions(baseUrl: ApiConstants.baseUrl));
 
-  static const String _tempToken =
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMjg2NTVjZGMwZTk3MjhjNzMzM2U0NyIsImlhdCI6MTc5NzgwOTUyMCwiZXhwIjoxODAwNDAxNTIwfQ.AzTmdLkmgqJJe6j-rIyLutY0xkE_jXUiRHoaplXUqU8';
+  static const String _devToken = String.fromEnvironment(
+    'DEV_TOKEN',
+    defaultValue: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMjg2NTVjZGMwZTk3MjhjNzMzM2U0NyIsImlhdCI6MTc5NzgwOTUyMCwiZXhwIjoxODAwNDAxNTIwfQ.AzTmdLkmgqJJe6j-rIyLutY0xkE_jXUiRHoaplXUqU8',
+  );
 
   Future<String> _getToken() async {
     String token = await _secureStorage.read(AppKeys.token);
-    return token.isEmpty ? _tempToken : token;
+    return token.isEmpty ? _devToken : token;
   }
 
   @override
@@ -33,7 +35,6 @@ class HomeDataSourceImp implements HomeDataSourceInterface {
           : '${ApiConstants.getProductsByCategory}/$categorySlug';
       var response = await _dio.get(
         path,
-        // limit = 0 → الـ API ترجع كل المنتجات بدل أول 10 بس
         queryParameters: {'limit': 0},
         options: Options(headers: {'Authorization': 'Bearer $token'}),
       );

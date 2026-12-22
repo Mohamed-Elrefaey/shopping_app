@@ -73,7 +73,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       'Now we are here to provide\n'
                       'variety of the best fashion',
                   image: buildImage(
-                    'assets/image/gPhoto.png',
+                    'assets/image/bPhoto.png',
                     constraints.maxHeight * 0.43,
                   ),
                   decoration: pageDecoration(),

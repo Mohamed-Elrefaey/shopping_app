@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../view_model/bottom_nav_cubit.dart';
 import '../view_model/bottom_nav_state.dart';
 
-import '../../home/presentation/view/screens/home_screen.dart';
+import 'package:shopping_app/feature/home/presentation/view/home_screen.dart';
 import '../../cart/presentation/view/screens/cart_screen.dart';
 import '../../favourite/presentation/view/screens/favourite_screen.dart';
 import '../../account/presentation/view/screens/account_screen.dart';

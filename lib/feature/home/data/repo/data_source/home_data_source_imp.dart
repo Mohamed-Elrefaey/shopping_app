@@ -16,12 +16,14 @@ class HomeDataSourceImp implements HomeDataSourceInterface {
   final AppSecureStorage _secureStorage;
   final Dio _dio = Dio(BaseOptions(baseUrl: ApiConstants.baseUrl));
 
-  static const String _tempToken =
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMjg2NTVjZGMwZTk3MjhjNzMzM2U0NyIsImlhdCI6MTc5NzgwOTUyMCwiZXhwIjoxODAwNDAxNTIwfQ.AzTmdLkmgqJJe6j-rIyLutY0xkE_jXUiRHoaplXUqU8';
+  static const String _devToken = String.fromEnvironment(
+    'DEV_TOKEN',
+    defaultValue: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMjg2NTVjZGMwZTk3MjhjNzMzM2U0NyIsImlhdCI6MTc5NzgwOTUyMCwiZXhwIjoxODAwNDAxNTIwfQ.AzTmdLkmgqJJe6j-rIyLutY0xkE_jXUiRHoaplXUqU8',
+  );
 
   Future<String> _getToken() async {
     String token = await _secureStorage.read(AppKeys.token);
-    return token.isEmpty ? _tempToken : token;
+    return token.isEmpty ? _devToken : token;
   }
 
   @override

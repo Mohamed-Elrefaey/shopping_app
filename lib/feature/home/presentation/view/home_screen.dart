@@ -43,6 +43,7 @@ class HomeScreen extends StatelessWidget {
                     separatorBuilder: (_, _) => const SizedBox(width: 8),
                     itemBuilder: (context, index) {
                       final category = state.categories[index];
+
                       return ActionChip(
                         backgroundColor: AppColors.backGroundGrey,
                         label: Text(category.name ?? ''),
@@ -51,9 +52,11 @@ class HomeScreen extends StatelessWidget {
                     },
                   );
                 }
+
                 if (state is CategoryError) {
                   return Center(child: Text(state.errormessage));
                 }
+
                 return const Center(child: CircularProgressIndicator());
               },
             ),
@@ -78,6 +81,7 @@ class HomeScreen extends StatelessWidget {
                         ),
                     itemBuilder: (context, index) {
                       final product = state.data[index];
+
                       return ProductItemCard(
                         onTap: () {},
                         title: product.title ?? '',
@@ -89,9 +93,11 @@ class HomeScreen extends StatelessWidget {
                     },
                   );
                 }
+
                 if (state is HomeError) {
                   return Center(child: Text(state.errormessage));
                 }
+
                 return const Center(child: CircularProgressIndicator());
               },
             ),

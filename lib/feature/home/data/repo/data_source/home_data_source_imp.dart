@@ -35,6 +35,7 @@ class HomeDataSourceImp implements HomeDataSourceInterface {
           : '${ApiConstants.getProductsByCategory}/$categorySlug';
       var response = await _dio.get(
         path,
+        // limit = 0 → الـ API ترجع كل المنتجات بدل أول 10 بس
         queryParameters: {'limit': 0},
         options: Options(headers: {'Authorization': 'Bearer $token'}),
       );

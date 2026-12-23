@@ -1,8 +1,12 @@
 import 'package:introduction_screen/introduction_screen.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shopping_app/feature/onboarding/presentation/view/widgets/bage_decoration.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shopping_app/core/constants/app_assets.dart';
+import 'package:shopping_app/core/routes/app_routes.dart';
+import 'package:shopping_app/core/theme/app_colors.dart';
 import 'package:shopping_app/feature/onboarding/presentation/view/widgets/button_style.dart';
 import 'package:shopping_app/feature/onboarding/presentation/view/widgets/image_widget.dart';
+import 'package:shopping_app/feature/onboarding/presentation/view/widgets/page_decoration.dart';
 
 import 'hello_screen.dart';
 
@@ -15,16 +19,22 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final introKey = GlobalKey<IntroductionScreenState>();
   int currentIndex = 0;
+  Future<void> goToHome() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('onboardingDone', true);
+    if (!mounted) return;
+    Navigator.pushReplacementNamed(context, AppRoutes.home);
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.white,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
             return IntroductionScreen(
               key: introKey,
-              globalBackgroundColor: Colors.white,
+              globalBackgroundColor: AppColors.white,
               animationDuration: 350,
               onChange: (index) {
                 setState(() {
@@ -52,7 +62,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           },
                           child: Text(
                             'Skip',
-                            style: TextStyle(color: Colors.grey, fontSize: 16),
+                            style: TextStyle(
+                              color: AppColors.grey,
+                              fontSize: 16,
+                            ),
                           ),
                         )
                       else
@@ -60,7 +73,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           onPressed: () {
                             introKey.currentState?.previous();
                           },
-                          icon: Icon(Icons.arrow_back, color: Colors.black),
+                          icon: Icon(Icons.arrow_back, color: AppColors.black),
                         ),
                     ],
                   ),
@@ -73,7 +86,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       'Now we are here to provide\n'
                       'variety of the best fashion',
                   image: buildImage(
-                    'assets/image/bPhoto.png',
+                    AppAssets.girlPhoto,
                     constraints.maxHeight * 0.43,
                   ),
                   decoration: pageDecoration(),
@@ -94,7 +107,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       'Express your self through\n'
                       'the art of the fashionism',
                   image: buildImage(
-                    'assets/image/gPhoto.png',
+                    AppAssets.boyPhoto,
                     constraints.maxHeight * 0.43,
                   ),
                   decoration: pageDecoration(),
@@ -124,8 +137,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               dotsDecorator: const DotsDecorator(
                 size: Size(9, 9),
                 activeSize: Size(9, 9),
-                color: Color(0xFFBDBDBD),
-                activeColor: Colors.black,
+                color: AppColors.lightGray,
+                activeColor: AppColors.blackDark,
                 spacing: EdgeInsets.symmetric(horizontal: 3),
               ),
               controlsPosition: Position(

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shopping_app/core/routes/app_routes.dart';
 import 'package:shopping_app/core/theme/app_colors.dart';
 import 'package:shopping_app/feature/onboarding/presentation/view/widgets/button_style.dart';
 
@@ -31,13 +32,17 @@ class HelloScreen extends StatelessWidget {
               ),
               const Spacer(),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.pushNamed(context, AppRoutes.home);
+                },
                 style: buttonStyle(),
                 child: const Text('Sign up'),
               ),
               const SizedBox(height: 16),
               OutlinedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.pushNamed(context, AppRoutes.home);
+                },
                 style: buttonStyle().copyWith(
                   backgroundColor: const WidgetStatePropertyAll(
                     Colors.transparent,

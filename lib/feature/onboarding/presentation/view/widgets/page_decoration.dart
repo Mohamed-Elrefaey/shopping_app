@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:introduction_screen/introduction_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 PageDecoration pageDecoration() {
   return PageDecoration(
@@ -18,3 +18,4 @@ PageDecoration pageDecoration() {
     bodyTextStyle: TextStyle(fontSize: 16, color: Colors.grey, height: 1.4),
   );
 }
+

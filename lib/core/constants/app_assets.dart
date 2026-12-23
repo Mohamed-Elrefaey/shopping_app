@@ -5,7 +5,6 @@ class AppAssets {
   static const String profileIcon = 'assets/icon/profile_icon.png';
   static const String favIcon = 'assets/icon/favorite_icon.png';
   //Onboarding Screen
-  static const String girlPhoto = 'assets/assets/images/gPhoto.png';
-  static const String boyPhoto = 'assets/images/bPhoto.png';
-
+  static const String girlPhoto = 'assets/image/gPhoto.png';
+  static const String boyPhoto = 'assets/image/bPhoto.png';
 }

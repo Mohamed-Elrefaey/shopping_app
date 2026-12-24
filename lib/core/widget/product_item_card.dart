@@ -1,26 +1,23 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shopping_app/core/theme/app_colors.dart';
+import 'package:shopping_app/core/widget/fav-icon.dart';
+import 'package:shopping_app/feature/home/data/model/model_producr.dart';
 
+// ignore: must_be_immutable
 class ProductItemCard extends StatelessWidget {
-  const ProductItemCard({
+  ProductItemCard({
     super.key,
     required this.onTap,
     this.favoriteOnTap,
-    required this.title,
-    required this.discount,
-    required this.price,
-    required this.rating,
-    required this.image,
+
+    required this.product,
   });
 
   final Widget? favoriteOnTap;
-  final String title;
-  final double discount;
-  final double price;
-  final double rating;
-  final String image;
+
   final void Function()? onTap;
+  Articles product;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +44,7 @@ class ProductItemCard extends StatelessWidget {
                       height: 150,
                       width: double.infinity,
                       child: CachedNetworkImage(
-                        imageUrl: image,
+                        imageUrl: product.images?.firstOrNull ?? '',
                         placeholder: (context, url) =>
                             CircularProgressIndicator(
                               color: AppColors.primaryOrange,
@@ -59,15 +56,7 @@ class ProductItemCard extends StatelessWidget {
                   ),
                 ),
 
-                Positioned(
-                  right: 4,
-                  child:
-                      favoriteOnTap ??
-                      IconButton(
-                        onPressed: () {},
-                        icon: Icon(Icons.favorite_border_rounded),
-                      ),
-                ),
+                Positioned(right: 4, child: FavoriteButton()),
               ],
             ),
 
@@ -77,7 +66,7 @@ class ProductItemCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    title,
+                    product.title ?? "",
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.labelMedium!
@@ -87,7 +76,7 @@ class ProductItemCard extends StatelessWidget {
                   SizedBox(height: 4),
 
                   Text(
-                    "EGP $price",
+                    "EGP ${product.price}",
                     maxLines: 2,
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                   ),
@@ -99,7 +88,7 @@ class ProductItemCard extends StatelessWidget {
                       child: Text(
                         softWrap: true,
                         maxLines: 2,
-                        "Disc:$discount%",
+                        "Disc:${product.discountPercentage ?? 0}%",
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: AppColors.red,
@@ -114,7 +103,7 @@ class ProductItemCard extends StatelessWidget {
                       Icon(Icons.star, color: AppColors.orangeLight, size: 16),
                       SizedBox(width: 2),
                       Text(
-                        "$rating",
+                        "${product.rating}",
                         style: Theme.of(context).textTheme.labelMedium
                             ?.copyWith(fontWeight: FontWeight.bold),
                       ),

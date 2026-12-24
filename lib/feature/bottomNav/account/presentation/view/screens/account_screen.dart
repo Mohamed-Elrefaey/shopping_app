@@ -6,10 +6,11 @@ class AccountScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Account')),
-      body: const Center(
-        child: Text('Account Screen'),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        title: Text('Account', style: Theme.of(context).textTheme.bodyLarge),
       ),
+      body: const Center(child: Text('Account Screen')),
     );
   }
 }

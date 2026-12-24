@@ -13,7 +13,7 @@ class HomeCubit extends Cubit<HomeState> {
     var result = await homeRepoInstance.getProduct(categorySlug);
     switch (result) {
       case Success<ModelProduct>():
-        emit(HomeSuccess(result.data.list ?? []));
+        emit(HomeSuccess(result.data.articles ?? []));
       case Error<ModelProduct>():
         emit(HomeError(result.messageError));
     }
@@ -24,7 +24,7 @@ class HomeCubit extends Cubit<HomeState> {
     var result = await homeRepoInstance.getCategorys();
     switch (result) {
       case Success<ModelCategory>():
-        emit(CategorySuccess(result.data.list ?? []));
+        emit(CategorySuccess(result.data.category ?? []));
       case Error<ModelCategory>():
         emit(CategoryError(result.messageError));
     }

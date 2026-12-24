@@ -1,16 +1,16 @@
 class ModelProduct {
-  List<Articles>? list;
+  List<Articles>? articles;
   int? total;
   int? skip;
   int? limit;
 
-  ModelProduct({this.list, this.total, this.skip, this.limit});
+  ModelProduct({this.articles, this.total, this.skip, this.limit});
 
   ModelProduct.fromJson(Map<String, dynamic> json) {
     if (json['list'] != null) {
-      list = [];
+      articles = [];
       json['list'].forEach((v) {
-        list!.add(Articles.fromJson(v));
+        articles!.add(Articles.fromJson(v));
       });
     }
     total = json['total'];

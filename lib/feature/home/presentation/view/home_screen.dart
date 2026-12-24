@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shopping_app/core/routes/app_routes.dart';
 import 'package:shopping_app/core/theme/app_colors.dart';
 import 'package:shopping_app/core/widget/product_item_card.dart';
 import 'package:shopping_app/feature/home/presentation/viewmodel/home_cubit.dart';
@@ -85,11 +84,7 @@ class HomeScreen extends StatelessWidget {
 
                       return ProductItemCard(
                         onTap: () {},
-                        title: product.title ?? '',
-                        discount: product.discountPercentage ?? 0,
-                        price: product.price ?? 0,
-                        rating: product.rating ?? 0,
-                        image: product.thumbnail ?? '',
+                        product: state.data[index],
                       );
                     },
                   );

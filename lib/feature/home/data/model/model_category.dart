@@ -1,13 +1,13 @@
 class ModelCategory {
-  List<Categorys>? list;
+  List<Categorys>? category;
 
-  ModelCategory({this.list});
+  ModelCategory({this.category});
 
   ModelCategory.fromJson(Map<String, dynamic> json) {
     if (json['list'] != null) {
-      list = <Categorys>[];
+      category = <Categorys>[];
       json['list'].forEach((v) {
-        list!.add(Categorys.fromJson(v));
+        category!.add(Categorys.fromJson(v));
       });
     }
   }

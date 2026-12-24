@@ -77,7 +77,7 @@ class Articles {
     discountPercentage = (json['discountPercentage'] as num?)?.toDouble();
     rating = (json['rating'] as num?)?.toDouble();
     stock = json['stock'];
-    tags = json['tags'].cast<String>();
+    tags = (json['tags'] as List?)?.cast<String>();
     brand = json['brand'];
     sku = json['sku'];
     weight = (json['weight'] as num?)?.toInt();
@@ -96,7 +96,7 @@ class Articles {
     returnPolicy = json['returnPolicy'];
     minimumOrderQuantity = json['minimumOrderQuantity'];
     meta = json['meta'] != null ? Meta.fromJson(json['meta']) : null;
-    images = json['images'].cast<String>();
+    images = (json['images'] as List?)?.cast<String>();
     thumbnail = json['thumbnail'];
   }
 }

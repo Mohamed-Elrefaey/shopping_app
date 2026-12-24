@@ -8,9 +8,9 @@ import 'package:shopping_app/feature/home/presentation/viewmodel/home_cubit_stat
 class HomeCubit extends Cubit<HomeState> {
   HomeCubit(this.homeRepoInstance) : super(HomeInitial());
   final HomeRepoImp homeRepoInstance;
-  Future<void> _getProduct(String? categorySlug) async {
+  Future<void> _getAllProduct() async {
     emit(HomeLoading());
-    var result = await homeRepoInstance.getProduct(categorySlug);
+    var result = await homeRepoInstance.getAllProduct();
     switch (result) {
       case Success<ModelProduct>():
         emit(HomeSuccess(result.data.articles ?? []));
@@ -33,7 +33,7 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> intent(HomeIntent intent) async {
     switch (intent) {
       case GetProductIntent():
-        await _getProduct(intent.categorySlug);
+        await _getAllProduct();
       case GetCategoryIntent():
         await _getCategory();
     }
@@ -42,9 +42,6 @@ class HomeCubit extends Cubit<HomeState> {
 
 sealed class HomeIntent {}
 
-class GetProductIntent extends HomeIntent {
-  GetProductIntent({this.categorySlug});
-  final String? categorySlug;
-}
+class GetProductIntent extends HomeIntent {}
 
 class GetCategoryIntent extends HomeIntent {}

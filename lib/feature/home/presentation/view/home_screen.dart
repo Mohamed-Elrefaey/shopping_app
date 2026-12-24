@@ -80,8 +80,6 @@ class HomeScreen extends StatelessWidget {
                           childAspectRatio: 0.65,
                         ),
                     itemBuilder: (context, index) {
-                      final product = state.data[index];
-
                       return ProductItemCard(
                         onTap: () {},
                         product: state.data[index],

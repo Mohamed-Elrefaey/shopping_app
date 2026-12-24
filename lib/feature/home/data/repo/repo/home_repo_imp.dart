@@ -10,8 +10,8 @@ class HomeRepoImp implements HomeRepoInterface {
   HomeRepoImp({required this.dataSource});
 
   @override
-  Future<ResultApi<ModelProduct>> getProduct(String? categorySlug) async =>
-      await dataSource.getProduct(categorySlug);
+  Future<ResultApi<ModelProduct>> getAllProduct() async =>
+      await dataSource.getAllProduct();
 
   @override
   Future<ResultApi<ModelCategory>> getCategorys() async =>

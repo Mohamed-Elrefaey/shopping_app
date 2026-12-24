@@ -2,9 +2,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shopping_app/core/routes/app_routes.dart';
 import 'package:shopping_app/core/theme/app_theme.dart';
+import 'package:shopping_app/feature/bottomNav/app_section/view/bottom_nav_screen.dart';
+import 'package:shopping_app/feature/bottomNav/app_section/view_model/bottom_nav_cubit.dart';
 import 'package:shopping_app/feature/home/data/repo/data_source/home_data_source_imp.dart';
 import 'package:shopping_app/feature/home/data/repo/repo/home_repo_imp.dart';
-import 'package:shopping_app/feature/home/presentation/view/home_screen.dart';
 import 'package:shopping_app/feature/home/presentation/viewmodel/home_cubit.dart';
 import 'package:shopping_app/feature/onboarding/presentation/view/screens/onboarding_screen.dart';
 import 'package:shopping_app/feature/onboarding/presentation/view/screens/hello_screen.dart';
@@ -22,16 +23,21 @@ class ShoppingApp extends StatelessWidget {
       title: 'Shopping App',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      initialRoute: AppRoutes.home,
+      initialRoute: AppRoutes.onBoarding,
       routes: {
         AppRoutes.hello: (context) => const HelloScreen(),
         AppRoutes.onBoarding: (context) => const OnboardingScreen(),
-        AppRoutes.home: (context) => BlocProvider(
-          create: (context) =>
-              HomeCubit(HomeRepoImp(dataSource: HomeDataSourceImp()))
-                ..intent(GetCategoryIntent())
-                ..intent(GetProductIntent()),
-          child: HomeScreen(),
+        AppRoutes.home: (context) => MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (_) => BottomNavCubit()),
+            BlocProvider(
+              create: (_) =>
+                  HomeCubit(HomeRepoImp(dataSource: HomeDataSourceImp()))
+                    ..intent(GetCategoryIntent())
+                    ..intent(GetProductIntent()),
+            ),
+          ],
+          child: const BottomNavScreen(),
         ),
       },
     );

@@ -21,7 +21,7 @@ class StartupHelper {
   }
 
   String initialRoute() {
-    if (_token != null) {
+    if (token.isNotEmpty) {
       return AppRoutes.appSection;
     } else {
       return AppRoutes.register;

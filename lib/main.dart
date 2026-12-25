@@ -9,11 +9,18 @@ import 'package:shopping_app/feature/home/data/repo/repo/home_repo_imp.dart';
 import 'package:shopping_app/feature/home/presentation/viewmodel/home_cubit.dart';
 import 'package:shopping_app/feature/onboarding/presentation/view/screens/onboarding_screen.dart';
 import 'package:shopping_app/feature/onboarding/presentation/view/screens/hello_screen.dart';
+import 'package:shopping_app/core/di/service_locator.dart';
+import 'package:shopping_app/core/helper/startup_helper.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  configureDependencies();
+
+  await serviceLocator<StartupHelper>().startupAppInit();
+
   runApp(const ShoppingApp());
 }
-
 class ShoppingApp extends StatelessWidget {
   const ShoppingApp({super.key});
 

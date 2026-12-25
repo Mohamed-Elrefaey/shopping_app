@@ -38,14 +38,14 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final registerModules = _$RegisterModules();
     gh.factory<_i558.FlutterSecureStorage>(() => registerModules.storage);
+    gh.factory<_i789.ProductsByCategoryDataSourceInterface>(
+      () => _i302.ProductsByCategoryDataSourceImp(),
+    );
     gh.lazySingleton<_i779.AppSecureStorage>(
       () => _i779.AppSecureStorage(gh<_i558.FlutterSecureStorage>()),
     );
     gh.lazySingleton<_i16.StartupHelper>(
       () => _i16.StartupHelper(gh<_i779.AppSecureStorage>()),
-    );
-    gh.factory<_i789.ProductsByCategoryDataSourceInterface>(
-      () => _i302.ProductsByCategoryDataSourceImp(gh<_i16.StartupHelper>()),
     );
     gh.factory<_i893.ProductsByCategoryRepoInterface>(
       () => _i608.ProductsByCategoryRepoImp(

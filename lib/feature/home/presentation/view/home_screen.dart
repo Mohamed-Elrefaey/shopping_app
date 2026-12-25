@@ -4,6 +4,7 @@ import 'package:shopping_app/core/theme/app_colors.dart';
 import 'package:shopping_app/core/widget/product_item_card.dart';
 import 'package:shopping_app/feature/home/presentation/viewmodel/home_cubit.dart';
 import 'package:shopping_app/feature/home/presentation/viewmodel/home_cubit_state.dart';
+import 'package:shopping_app/feature/products_by_category/presentation/view/screens/products_by_category_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -47,7 +48,21 @@ class HomeScreen extends StatelessWidget {
                       return ActionChip(
                         backgroundColor: AppColors.backGroundGrey,
                         label: Text(category.name ?? ''),
-                        onPressed: () {},
+                        onPressed: () {
+                          if (category.slug == null || category.slug!.isEmpty) {
+                            return;
+                          }
+
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => ProductsByCategoryScreen(
+                                slug: category.slug!,
+                                categoryName: category.name ?? 'Products',
+                              ),
+                            ),
+                          );
+                        },
                       );
                     },
                   );

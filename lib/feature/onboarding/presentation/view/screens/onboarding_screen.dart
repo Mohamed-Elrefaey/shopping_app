@@ -2,13 +2,12 @@ import 'package:introduction_screen/introduction_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shopping_app/core/constants/app_assets.dart';
+import 'package:shopping_app/core/constants/app_keys.dart';
 import 'package:shopping_app/core/routes/app_routes.dart';
 import 'package:shopping_app/core/theme/app_colors.dart';
 import 'package:shopping_app/feature/onboarding/presentation/view/widgets/button_style.dart';
 import 'package:shopping_app/feature/onboarding/presentation/view/widgets/image_widget.dart';
 import 'package:shopping_app/feature/onboarding/presentation/view/widgets/page_decoration.dart';
-
-import 'hello_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -19,11 +18,11 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final introKey = GlobalKey<IntroductionScreenState>();
   int currentIndex = 0;
-  Future<void> goToHome() async {
+  Future<void> finishOnboarding() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('onboardingDone', true);
+    await prefs.setBool(AppKeys.onboardingDone, true);
     if (!mounted) return;
-    Navigator.pushReplacementNamed(context, AppRoutes.home);
+    Navigator.pushReplacementNamed(context, AppRoutes.hello);
   }
   @override
   Widget build(BuildContext context) {
@@ -52,14 +51,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     children: [
                       if (currentIndex == 0)
                         TextButton(
-                          onPressed: () {
-                            Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => HelloScreen(),
-                              ),
-                            );
-                          },
+                          onPressed: finishOnboarding,
                           child: Text(
                             'Skip',
                             style: TextStyle(
@@ -114,14 +106,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   footer: Padding(
                     padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
                     child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => HelloScreen(),
-                          ),
-                        );
-                      },
+                      onPressed: finishOnboarding,
                       style: buttonStyle(),
                       child: Text('Get Started'),
                     ),

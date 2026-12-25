@@ -6,7 +6,6 @@ import 'package:shopping_app/feature/home/data/model/model_producr.dart';
 import 'products_by_category_data_source_interface.dart';
 
 import 'package:injectable/injectable.dart';
-import 'package:shopping_app/core/helper/startup_helper.dart';
 
 @Injectable(as: ProductsByCategoryDataSourceInterface)
 class ProductsByCategoryDataSourceImp
